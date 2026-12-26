@@ -26,7 +26,8 @@ export const IncomeChart = ({ rows }: { rows: Row[] }) => {
             const [year, month] = r.month.split('-');
             const name = MONTHS[Number(month) - 1];
             const total = r.recurring + r.project;
-            const side = i < rows.length / 2 ? 'after' : 'before';
+            // From the sixth month on, a box on the right would not fit on a small phone.
+            const side = i < 5 ? 'after' : 'before';
             return (
               <div
                 key={r.month}
