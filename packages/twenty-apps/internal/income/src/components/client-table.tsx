@@ -1,10 +1,13 @@
+import { ClientChip } from 'src/components/client-chip';
+import { StatusTag } from 'src/components/status-tag';
 import { usd } from 'src/rules/format';
 import type { ClientRow } from 'src/rules/overview';
 
-const STATUS_TEXT = {
-  active: 'Active',
-  pipeline: 'Pipeline',
-  past: 'Past',
+const TYPE_TEXT = {
+  retainer: 'Retainer',
+  project: 'Project',
+  both: 'Retainer and project',
+  '-': '-',
 } as const;
 
 type ClientTableProps = {
@@ -26,28 +29,27 @@ export const ClientTable = ({ rows, onOpenClient }: ClientTableProps) => {
           <th>Name</th>
           <th>Status</th>
           <th>Type</th>
+          <th>Current phase</th>
           <th className="r">Per month</th>
           <th className="r">Paid total</th>
-          <th>Current phase</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((c) => (
           <tr key={c.id}>
-            <td className="name lead">
-              <button
-                type="button"
-                className="link"
-                onClick={() => onOpenClient(c.id)}
-              >
-                {c.name}
-              </button>
+            <td className="lead">
+              <ClientChip
+                id={c.id}
+                name={c.name}
+                onOpen={() => onOpenClient(c.id)}
+              />
             </td>
-            <td data-label="Status" className={`status-${c.status}`}>
-              {STATUS_TEXT[c.status]}
+            <td data-label="Status">
+              <StatusTag status={c.status} />
             </td>
-            <td data-label="Type" className="muted">
-              {c.type}
+            <td data-label="Type">{TYPE_TEXT[c.type]}</td>
+            <td data-label="Current phase">
+              {c.current === 'done' ? 'Done' : c.current}
             </td>
             <td data-label="Per month" className="r">
               {c.perMonthUsd ? (
@@ -59,7 +61,6 @@ export const ClientTable = ({ rows, onOpenClient }: ClientTableProps) => {
             <td data-label="Paid total" className="r">
               {usd(c.paidTotalUsd)}
             </td>
-            <td data-label="Current phase">{c.current}</td>
           </tr>
         ))}
       </tbody>

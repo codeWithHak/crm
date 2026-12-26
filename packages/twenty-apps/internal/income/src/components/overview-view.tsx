@@ -1,7 +1,9 @@
 import { ClientTable } from 'src/components/client-table';
 import { IncomeChart } from 'src/components/income-chart';
+import { TopClients } from 'src/components/top-clients';
 import type { IncomeData } from 'src/components/use-income-data';
-import { usd } from 'src/rules/format';
+import { NumberWidget, Widget } from 'src/components/widget';
+import { day, usd } from 'src/rules/format';
 import { buildOverview } from 'src/rules/overview';
 
 type OverviewViewProps = {
@@ -9,64 +11,65 @@ type OverviewViewProps = {
   onOpenClient: (companyId: string) => void;
 };
 
+const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
 export const OverviewView = ({ income, onOpenClient }: OverviewViewProps) => {
   const { data, today, rates, todayRate } = income;
   const overview = buildOverview(data, today, rates, todayRate);
 
   return (
     <>
-      <h1>
-        Clients and <span className="g">revenue</span>
-      </h1>
-      <p className="sub">
-        All amounts in US dollars, as received. Today is {today}
-        {todayRate === null
-          ? '. No PKR rate today, so rupee retainers count as $0 in MRR.'
-          : '.'}
-      </p>
-
       <div className="numbers">
-        <div className="num">
-          <div className="label">MRR</div>
-          <div className="value">{usd(overview.mrr)}</div>
-        </div>
-        <div className="num">
-          <div className="label">Income this month</div>
-          <div className="value">{usd(overview.incomeThisMonth)}</div>
-        </div>
-        <div className="num">
-          <div className="label">Active clients</div>
-          <div className="value">
-            {overview.activeCount}
-            <span className="note">({overview.pastCount} past)</span>
-          </div>
-        </div>
-        <div className="num">
-          <div className="label">Pipeline value</div>
-          <div className="value">{usd(overview.pipelineValue)}</div>
-        </div>
+        <NumberWidget
+          title="MRR"
+          value={usd(overview.mrr)}
+          note={count(overview.runningRetainers, 'running retainer')}
+        />
+        <NumberWidget
+          title="Income this month"
+          value={usd(overview.incomeThisMonth)}
+          note={`Last month ${usd(overview.incomeLastMonth)}`}
+        />
+        <NumberWidget
+          title="Active clients"
+          value={overview.activeCount}
+          note={count(overview.pastCount, 'past client')}
+        />
+        <NumberWidget
+          title="Pipeline value"
+          value={usd(overview.pipelineValue)}
+          note={count(overview.openDeals, 'open deal')}
+        />
       </div>
 
-      <section>
-        <h2>Income per month</h2>
-        <IncomeChart rows={overview.series} />
-      </section>
+      <div className="split">
+        <Widget title="Income per month">
+          <IncomeChart rows={overview.series} />
+        </Widget>
+        <Widget title="Paid by client, all time">
+          <TopClients rows={overview.clients} />
+        </Widget>
+      </div>
 
-      <section>
-        <h2>Clients</h2>
+      <Widget title="Clients" count={overview.clients.length}>
         <ClientTable rows={overview.clients} onOpenClient={onOpenClient} />
-      </section>
+      </Widget>
 
       {overview.problems.length > 0 && (
-        <section>
-          <h2>Data to fix</h2>
+        <Widget title="Data to fix" count={overview.problems.length}>
           <ul className="problems">
             {overview.problems.map((problem, index) => (
               <li key={index}>{problem}</li>
             ))}
           </ul>
-        </section>
+        </Widget>
       )}
+
+      <p className="footnote">
+        All amounts in US dollars, as received. Today is {day(today)}.
+        {todayRate === null &&
+          ' No PKR rate today, so rupee retainers count as $0 in MRR.'}
+      </p>
     </>
   );
 };

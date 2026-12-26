@@ -46,6 +46,15 @@ describe('buildOverview with the fixture', () => {
     expect(o.series[11].month).toBe('2026-12');
   });
 
+  it('gives the facts shown under the four numbers', () => {
+    expect(o.incomeLastMonth).toBe(
+      o.series[10].recurring + o.series[10].project,
+    );
+    expect(o.incomeLastMonth).toBeGreaterThan(0);
+    expect(o.runningRetainers).toBe(2);
+    expect(o.openDeals).toBe(2);
+  });
+
   it('has no data problems', () => {
     expect(o.problems).toEqual([]);
   });

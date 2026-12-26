@@ -4,7 +4,7 @@ One read-only income page inside Twenty. Twenty is the CRM: all clients, deals, 
 
 It adds three things:
 
-- **Income** in the sidebar: MRR, income this month, active clients, pipeline value, income per month and the client list.
+- **Income** in the sidebar: MRR, income this month, active clients, pipeline value, income per month, what each client paid, and the client list.
 - A client view on the same page (`?client=<company id>`): contacts, retainers, projects with phases, and payments.
 - An **Income** tab on each Company page, with the same client view.
 
@@ -37,6 +37,6 @@ yarn lint
 
 The money, rate and client rules are in `src/rules`. This is the copy in use. The tests use made-up data.
 
-## Font
+## Design
 
-`public/space-grotesk-latin.woff2` is Space Grotesk, Copyright 2020 The Space Grotesk Project Authors, under the SIL Open Font License 1.1 (https://openfontlicense.org).
+The page follows Twenty's own design system. It uses `twenty-ui` components and Twenty's theme variables, so it follows the light and dark theme. The cards have the same look as widgets on a Twenty dashboard. The chart is plain HTML, because the `twenty-ui` charts draw on a canvas and a canvas shows nothing inside an app.

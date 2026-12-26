@@ -1,5 +1,8 @@
 import { defineFrontComponent } from 'twenty-sdk/define';
 import { AppPath, navigate, useLocation } from 'twenty-sdk/front-component';
+import { IconArrowUpRight, IconChevronLeft } from 'twenty-ui/icon';
+import { Avatar } from 'twenty-ui/primitives/data-display';
+import { Button } from 'twenty-ui/primitives/input';
 
 import { ClientView } from 'src/components/client-view';
 import { IncomeShell } from 'src/components/income-shell';
@@ -21,35 +24,41 @@ const IncomePage = () => {
     );
 
   const clientHeader = (income: IncomeData, companyId: string) => {
-    const words = (
-      income.data.companies.find((company) => company.id === companyId)?.name ??
-      ''
-    ).split(' ');
+    const company = income.data.companies.find((c) => c.id === companyId);
 
     return (
-      <>
-        <div className="nav">
-          <button type="button" className="link" onClick={() => openClient()}>
-            ← All clients
-          </button>
-          <button
-            type="button"
-            className="link"
-            onClick={() =>
-              navigate(AppPath.RecordShowPage, {
-                objectNameSingular: 'company',
-                objectRecordId: companyId,
-              })
-            }
-          >
-            Open company
-          </button>
-        </div>
-        <h1>
-          {words.slice(0, -1).join(' ')}{' '}
-          <span className="g">{words.at(-1)}</span>
-        </h1>
-      </>
+      <div className="client-header">
+        <Button
+          variant="ghost"
+          size="sm"
+          startIcon={<IconChevronLeft size={16} />}
+          onClick={() => openClient()}
+        >
+          All clients
+        </Button>
+        {company && (
+          <>
+            <div className="client-name">
+              <Avatar name={company.name} colorSeed={companyId} size="md" />
+              <h1>{company.name}</h1>
+            </div>
+            <Button
+              className="open-company"
+              variant="outline"
+              size="sm"
+              startIcon={<IconArrowUpRight size={16} />}
+              onClick={() =>
+                navigate(AppPath.RecordShowPage, {
+                  objectNameSingular: 'company',
+                  objectRecordId: companyId,
+                })
+              }
+            >
+              Open company
+            </Button>
+          </>
+        )}
+      </div>
     );
   };
 

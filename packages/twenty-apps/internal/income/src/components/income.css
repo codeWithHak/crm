@@ -1,418 +1,477 @@
-/* Twenty puts this file into its own page, so every rule starts with .income-app. */
+/* Twenty puts this file into its own page, so every rule starts with .income-app.
+   All colours, sizes and spaces come from Twenty's theme, so light and dark both work. */
 .income-app {
-  --bg: #0b0c09;
-  --ink: #f2f4ec;
-  --t2: #b9bea0;
-  --t3: #8a9180;
-  --line: rgba(242, 244, 236, 0.09);
-  --edge: rgba(242, 244, 236, 0.16);
-  --accent: #bfe600;
-  --project: #6e7a4a;
-  --warn: #fdc2a0;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --recurring: var(--t-color-blue9);
+  --project: var(--t-color-turquoise10);
   container: income / inline-size;
   box-sizing: border-box;
-  background: var(--bg);
-  color: var(--ink);
-  color-scheme: dark;
-  font-family:
-    'Income Grotesk',
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  color: var(--t-font-color-primary);
+  font-family: var(--t-font-family);
+  font-size: var(--t-font-size-md);
+  line-height: 1.4;
 }
 .income-app.income-page {
+  background: var(--t-background-primary);
   height: 100%;
   overflow-y: auto;
 }
 .income-app * {
   box-sizing: border-box;
 }
+.income-app :is(h1, h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+.income-app ul {
+  list-style: none;
+}
+.income-app .muted {
+  color: var(--t-font-color-tertiary);
+}
+.income-app .empty {
+  color: var(--t-font-color-tertiary);
+  padding: var(--t-spacing-2);
+}
 .income-app a {
   color: inherit;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--t-border-color-strong);
+  text-underline-offset: 2px;
 }
-.income-app a:hover {
-  color: var(--accent);
-}
-.income-app p {
-  margin: 0 0 16px;
-}
-.income-app .wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 24px;
+
+/* the grid of a Twenty dashboard: 8px around and between the widgets */
+.income-app :is(.wrap, .loading) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-2);
 }
 .income-app.income-page .wrap {
-  padding: 48px 40px 96px;
+  padding: var(--t-spacing-2);
 }
-
-.income-app h1 {
-  font-size: 44px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin: 0 0 8px;
-  font-weight: 600;
-}
-.income-app h2 {
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  margin: 0 0 18px;
-  font-weight: 600;
-}
-.income-app .g {
-  color: var(--accent);
-}
-.income-app .sub {
-  color: var(--t3);
-  margin: 0 0 44px;
-}
-.income-app .nav {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--t3);
-  margin-bottom: 24px;
-}
-
-.income-app section {
-  padding: 40px 0;
-  border-top: 1px solid var(--line);
-}
-
-/* the four numbers: one row, thin dividers */
 .income-app .numbers {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 8px;
+  gap: var(--t-spacing-2);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.income-app .num {
-  padding: 26px 24px 28px;
-  border-left: 1px solid var(--line);
+.income-app .split {
+  display: grid;
+  gap: var(--t-spacing-2);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
-.income-app .num:first-child {
-  border-left: 0;
-  padding-left: 0;
+
+/* widget */
+.income-app .widget {
+  background: var(--t-background-secondary);
+  border: 1px solid var(--t-border-color-light);
+  border-radius: var(--t-border-radius-md);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--t-spacing-2);
 }
-.income-app .num .label {
-  color: var(--t3);
-  font-size: 13px;
-  margin-bottom: 10px;
+.income-app .widget-header {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--t-spacing-1);
+  height: var(--t-spacing-6);
 }
-.income-app .num .value {
-  font-size: 38px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+.income-app .widget-header h2 {
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
 }
-.income-app .num:first-child .value {
-  color: var(--accent);
+.income-app .widget-header .count {
+  color: var(--t-font-color-light);
 }
-.income-app .num .note {
-  color: var(--t3);
-  font-size: 14px;
-  font-weight: 400;
-  margin-left: 6px;
+.income-app .widget.number {
+  min-height: 118px;
+}
+.income-app .number-value {
+  align-items: center;
+  display: flex;
+  margin: auto 0 0;
+  min-height: var(--t-spacing-8);
+  overflow-wrap: anywhere;
+  padding: 0 var(--t-spacing-2);
+}
+.income-app .number .note {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  margin-bottom: auto;
+  padding: 0 var(--t-spacing-2);
+}
+.income-app .number-value:last-child {
+  margin-bottom: auto;
 }
 
 /* chart */
-.income-app .chart svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.income-app .chart {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--t-spacing-4) var(--t-spacing-2) var(--t-spacing-2);
 }
-.income-app .chart .axis {
-  fill: var(--t3);
+.income-app .plot {
+  height: 232px;
+  margin: 0 0 34px 40px;
+  position: relative;
+}
+.income-app .tick {
+  border-top: 1px solid var(--t-border-color-medium);
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+.income-app .tick span {
+  color: var(--t-font-color-secondary);
   font-size: 11px;
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -7px;
 }
-.income-app .chart .grid {
-  stroke: var(--line);
+.income-app .months {
+  display: flex;
+  inset: 0;
+  position: absolute;
 }
-.income-app .legend {
-  color: var(--t3);
-  font-size: 13px;
-  margin-top: 14px;
+.income-app .month {
+  align-items: center;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  outline: none;
+  position: relative;
 }
-.income-app rect.recurring {
-  fill: var(--accent);
+.income-app .month:is(:hover, :focus-visible) {
+  background: var(--t-background-transparent-lighter);
 }
-.income-app rect.project-bar {
-  fill: var(--project);
+.income-app .month:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--t-accent-accent9);
 }
-.income-app .sw.recurring {
-  background: var(--accent);
+.income-app .bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 24px;
+  width: 60%;
 }
-.income-app .sw.project-bar {
+.income-app .bar span {
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-height: 1px;
+}
+.income-app .bar span:first-child {
+  border-radius: 4px 4px 0 0;
+  corner-shape: round;
+}
+.income-app :is(.bar, .legend, .tip) .recurring {
+  background: var(--recurring);
+}
+.income-app :is(.bar, .legend, .tip) .project {
   background: var(--project);
 }
-.income-app .legend .sw {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin: 0 6px 0 0;
-  vertical-align: -1px;
+.income-app .month-name {
+  color: var(--t-font-color-secondary);
+  font-size: 11px;
+  left: 0;
+  line-height: 14px;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: calc(100% + 5px);
 }
-.income-app .legend .sw + span {
-  margin-right: 20px;
+.income-app .month-name small {
+  color: var(--t-font-color-tertiary);
+  display: block;
+  font-size: inherit;
+}
+.income-app :is(.legend, .tip) i {
+  border-radius: var(--t-border-radius-xs);
+  display: inline-block;
+  flex-shrink: 0;
+  height: 8px;
+  width: 8px;
+}
+.income-app .legend {
+  color: var(--t-font-color-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--t-font-size-sm);
+  gap: var(--t-spacing-1) var(--t-spacing-4);
+  justify-content: center;
+}
+.income-app .legend span {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-1);
+}
+.income-app .tip {
+  background: var(--t-background-primary);
+  border: 1px solid var(--t-border-color-medium);
+  border-radius: var(--t-border-radius-md);
+  box-shadow: var(--t-box-shadow-strong);
+  display: none;
+  flex-direction: column;
+  font-size: var(--t-font-size-xs);
+  gap: var(--t-spacing-2);
+  padding: var(--t-spacing-3);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  width: 168px;
+  z-index: 1;
+}
+.income-app .month:is(:hover, :focus-visible) .tip {
+  display: flex;
+}
+.income-app .tip.after {
+  left: calc(100% + 2px);
+}
+.income-app .tip.before {
+  right: calc(100% + 2px);
+}
+.income-app .tip b {
+  font-weight: var(--t-font-weight-medium);
+}
+.income-app .tip span {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  gap: var(--t-spacing-2);
+}
+.income-app .tip em {
+  color: var(--t-font-color-primary);
+  font-style: normal;
+  font-weight: var(--t-font-weight-medium);
+  margin-left: auto;
+}
+.income-app .tip .total {
+  border-top: 1px solid var(--t-border-color-light);
+  padding-top: var(--t-spacing-2);
 }
 
-/* tables */
+/* paid by client */
+.income-app .shares {
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  padding: var(--t-spacing-4) var(--t-spacing-2);
+}
+.income-app .shares li {
+  display: grid;
+  gap: var(--t-spacing-1) var(--t-spacing-3);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.income-app .share-name {
+  color: var(--t-font-color-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.income-app .share-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--t-font-weight-medium);
+}
+.income-app .share-track {
+  background: var(--t-background-transparent-light);
+  border-radius: var(--t-border-radius-xs);
+  grid-column: 1 / -1;
+  height: 6px;
+}
+.income-app .share-bar {
+  background: var(--t-font-color-tertiary);
+  border-radius: var(--t-border-radius-xs);
+  display: block;
+  height: 100%;
+}
+
+/* tables, with the row height and lines of a Twenty record table */
 .income-app table {
-  width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
+  margin-top: var(--t-spacing-1);
+  width: 100%;
+}
+.income-app :is(th, td) {
+  border-bottom: 1px solid var(--t-border-color-medium);
+  height: var(--t-spacing-8);
+  padding: 0 var(--t-spacing-2);
+  text-align: left;
 }
 .income-app th {
-  text-align: left;
-  color: var(--t3);
-  font-weight: 500;
-  font-size: 13px;
-  padding: 0 12px 12px 0;
-  border-bottom: 1px solid var(--edge);
+  color: var(--t-font-color-tertiary);
+  font-weight: var(--t-font-weight-medium);
 }
-.income-app td {
-  padding: 14px 12px 14px 0;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-.income-app th.r,
-.income-app td.r {
-  text-align: right;
-}
-.income-app .link {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.income-app .link:hover {
-  color: var(--accent);
-}
-.income-app :is(.link, .retry, a):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.income-app td.name .link {
-  font-weight: 600;
-}
-.income-app .status-active {
-  color: var(--accent);
-}
-.income-app .status-pipeline {
-  color: var(--ink);
-}
-.income-app .status-past {
-  color: var(--t3);
-}
-.income-app .muted {
-  color: var(--t3);
-}
-.income-app .empty {
-  color: var(--t3);
-  padding: 18px 0;
-}
-
-/* client page */
-.income-app .facts {
-  display: flex;
-  gap: 40px;
-  color: var(--t2);
-  margin: 0 0 8px;
-}
-.income-app .facts b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.income-app .project {
-  margin-bottom: 36px;
-}
-.income-app .project h3 {
-  font-size: 17px;
-  margin: 0 0 4px;
-}
-.income-app .project .meta {
-  color: var(--t3);
-  font-size: 14px;
-  margin-bottom: 14px;
-}
-.income-app .pay-under td {
-  color: var(--t2);
-  font-size: 14px;
-  padding-top: 6px;
-  padding-bottom: 6px;
+.income-app tbody tr:last-child td {
   border-bottom: 0;
 }
-.income-app .pay-under td:first-child {
-  padding-left: 20px;
-  white-space: nowrap;
+.income-app tbody tr:hover {
+  background: var(--t-background-transparent-lighter);
 }
-.income-app .project td.r {
-  white-space: nowrap;
+.income-app :is(th, td).r {
+  text-align: right;
 }
-
-/* data problems */
-.income-app .problems {
-  color: var(--warn);
-  padding-left: 18px;
-  margin: 0;
+.income-app .r + :is(th, td):not(.r) {
+  padding-left: var(--t-spacing-8);
 }
-.income-app .problems li {
-  margin-bottom: 6px;
-}
-
-/* buttons */
-.income-app .retry {
-  background: none;
-  border: 1px solid var(--edge);
-  color: var(--ink);
+.income-app .client-chip {
+  border: 0;
   font: inherit;
-  padding: 10px 18px;
-  cursor: pointer;
+  margin-left: calc(-1 * var(--t-spacing-1));
+  max-width: 100%;
 }
-.income-app .retry:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+
+/* client view */
+.income-app .client-header {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  min-height: var(--t-spacing-8);
+}
+.income-app .client-name {
+  align-items: center;
+  display: flex;
+  gap: var(--t-spacing-2);
+  min-width: 0;
+}
+.income-app .client-header h1 {
+  font-size: var(--t-font-size-lg);
+  font-weight: var(--t-font-weight-semi-bold);
+  overflow-wrap: anywhere;
+}
+.income-app .open-company {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.income-app .project-block {
+  padding-top: var(--t-spacing-2);
+}
+.income-app .project-block + .project-block {
+  margin-top: var(--t-spacing-4);
+}
+.income-app .project-block h3 {
+  font-size: var(--t-font-size-md);
+  font-weight: var(--t-font-weight-medium);
+  margin: 0;
+  padding: 0 var(--t-spacing-2);
+}
+.income-app .project-block .meta {
+  color: var(--t-font-color-tertiary);
+  padding: 0 var(--t-spacing-2);
+}
+.income-app .project-block td.r {
+  white-space: nowrap;
+}
+.income-app .pay-under td {
+  color: var(--t-font-color-tertiary);
+}
+.income-app .pay-under td:first-child {
+  padding-left: var(--t-spacing-6);
+}
+
+.income-app .problems {
+  color: var(--t-font-color-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-1);
+  padding: var(--t-spacing-2);
+}
+.income-app .footnote {
+  color: var(--t-font-color-tertiary);
+  font-size: var(--t-font-size-sm);
+  padding: var(--t-spacing-1) var(--t-spacing-2) var(--t-spacing-4);
+}
+.income-app .failed {
+  align-items: center;
+  color: var(--t-font-color-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--t-spacing-4);
+  padding: var(--t-spacing-20) var(--t-spacing-4);
+  text-align: center;
 }
 
 /* small windows and tablets */
-.income-app .chart svg.narrow {
-  display: none;
-}
-@container income (max-width: 960px) {
-  .income-app .num {
-    padding-left: 16px;
-    padding-right: 12px;
-  }
-  .income-app .num .value {
-    font-size: 30px;
-  }
-  .income-app .chart svg {
-    overflow: visible;
-  }
-  .income-app .chart .wide .axis {
-    font-size: 14px;
+@container income (max-width: 860px) {
+  .income-app .split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* phones */
-@container income (max-width: 720px) {
-  .income-app .wrap {
-    padding: 16px;
-  }
-  .income-app.income-page .wrap {
-    padding: 28px 20px 64px;
-  }
-  .income-app h1 {
-    font-size: 34px;
-    overflow-wrap: anywhere;
-  }
-  .income-app .sub {
-    margin-bottom: 28px;
-  }
-  .income-app section {
-    padding: 32px 0;
-  }
-
+@container income (max-width: 640px) {
   .income-app .numbers {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .income-app .num {
-    padding: 18px 12px 20px 16px;
-  }
-  .income-app .num:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .income-app .num:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-  .income-app .num .value {
-    font-size: 28px;
-  }
-  .income-app .num .note {
-    font-size: 13px;
-  }
-
-  .income-app .chart svg.wide {
-    display: none;
-  }
-  .income-app .chart svg.narrow {
-    display: block;
-  }
-  .income-app .chart .narrow .axis {
-    font-size: 9.5px;
-  }
-
-  .income-app .facts {
+  .income-app .client-header {
     flex-wrap: wrap;
-    gap: 6px 28px;
+  }
+  .income-app .chart {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .income-app .tip {
+    padding: var(--t-spacing-2);
+    width: 132px;
   }
 
   /* Wide tables: each row becomes a short list, with the column name on the left. */
   .income-app table.stack thead {
     display: none;
   }
-  .income-app table.stack,
-  .income-app table.stack tbody,
-  .income-app table.stack tr,
-  .income-app table.stack td {
+  .income-app table.stack :is(tbody, tr),
+  .income-app table.stack {
     display: block;
   }
   .income-app table.stack tr {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--t-border-color-medium);
+    padding: var(--t-spacing-2) 0;
   }
-  .income-app table.stack tr:first-child {
-    border-top: 1px solid var(--line);
+  .income-app table.stack tr:last-child {
+    border-bottom: 0;
+  }
+  .income-app .project-block .r + :is(th, td) {
+    padding-left: var(--t-spacing-3);
+  }
+  .income-app table.stack .r + td:not(.r) {
+    padding-left: var(--t-spacing-2);
   }
   .income-app table.stack td {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 4px 0;
+    align-items: center;
     border: 0;
-    text-align: right;
+    display: flex;
+    gap: var(--t-spacing-4);
+    height: auto;
+    justify-content: space-between;
+    min-height: var(--t-spacing-7);
     overflow-wrap: anywhere;
+    text-align: right;
   }
   .income-app table.stack td::before {
+    color: var(--t-font-color-tertiary);
     content: attr(data-label);
-    color: var(--t3);
-    text-align: left;
     flex: none;
   }
   .income-app table.stack td.lead {
-    font-size: 17px;
-    font-weight: 600;
+    font-weight: var(--t-font-weight-medium);
     text-align: left;
   }
   .income-app table.stack td.lead::before {
     content: none;
   }
 }
-
-/* The narrowest phones: the phase table has to give up some space. */
-@container income (max-width: 340px) {
-  .income-app .project :is(th, td) {
-    padding-right: 8px;
-    font-size: 13px;
+@container income (max-width: 360px) {
+  .income-app .project-block :is(th, td) {
+    font-size: var(--t-font-size-sm);
+    padding: 0 var(--t-spacing-1);
+  }
+  .income-app .project-block .r + :is(th, td) {
+    padding-left: var(--t-spacing-2);
   }
   .income-app .pay-under td:first-child {
-    padding-left: 8px;
-  }
-}
-@container income (max-width: 310px) {
-  .income-app .project td.r,
-  .income-app .pay-under td:first-child {
-    white-space: normal;
+    padding-left: var(--t-spacing-3);
   }
 }

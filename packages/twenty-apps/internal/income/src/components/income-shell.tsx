@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { getPublicAssetUrl } from 'twenty-sdk/utils';
+import { IconRefresh } from 'twenty-ui/icon';
+import { Skeleton } from 'twenty-ui/primitives/feedback';
+import { Button } from 'twenty-ui/primitives/input';
 
 import { useIncomeData, type IncomeData } from 'src/components/use-income-data';
 
@@ -15,16 +17,28 @@ export const IncomeShell = ({ isPage, children }: IncomeShellProps) => {
 
   return (
     <div className={isPage ? 'income-app income-page' : 'income-app'}>
-      <style>{`@font-face{font-family:"Income Grotesk";font-weight:300 700;font-display:swap;src:url("${getPublicAssetUrl('space-grotesk-latin.woff2')}") format("woff2")}`}</style>
       <div className="wrap">
-        {state.status === 'loading' && <p className="muted">Loading…</p>}
+        {state.status === 'loading' && (
+          <div role="status" aria-label="Loading" className="loading">
+            <div className="numbers">
+              {[1, 2, 3, 4].map((n) => (
+                <Skeleton key={n} layout="block" width="100%" height={118} />
+              ))}
+            </div>
+            <Skeleton layout="block" width="100%" height={320} />
+          </div>
+        )}
         {state.status === 'failed' && (
-          <>
+          <div className="failed" role="alert">
             <p>The records could not be loaded from Twenty.</p>
-            <button className="retry" type="button" onClick={reload}>
+            <Button
+              variant="outline"
+              startIcon={<IconRefresh size={16} />}
+              onClick={reload}
+            >
               Try again
-            </button>
-          </>
+            </Button>
+          </div>
         )}
         {state.status === 'ready' && children(state)}
       </div>

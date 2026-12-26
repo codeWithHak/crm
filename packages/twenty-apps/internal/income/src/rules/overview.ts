@@ -11,6 +11,7 @@ import {
   clientStatus,
   currencyProblems,
   currentPhase,
+  isRetainerRunning,
   OPEN_STAGES,
 } from './rules';
 import type { ClientStatus, CrmData, DealStage } from './types';
@@ -35,10 +36,13 @@ export type ClientRow = {
 
 export type Overview = {
   mrr: number;
+  runningRetainers: number;
   incomeThisMonth: number;
+  incomeLastMonth: number;
   activeCount: number;
   pastCount: number;
   pipelineValue: number;
+  openDeals: number;
   series: { month: string; recurring: number; project: number }[];
   clients: ClientRow[];
   problems: string[];
@@ -130,13 +134,19 @@ export function buildOverview(
   );
 
   const month = today.slice(0, 7);
+  const series = monthlySeries(data.payments, month, 12, rates);
+  const lastMonth = series[series.length - 2];
   return {
     mrr: mrrUsd(data.retainers, today, todayRate),
+    runningRetainers: data.retainers.filter((r) => isRetainerRunning(r, today))
+      .length,
     incomeThisMonth: incomeForMonthUsd(data.payments, month, rates),
+    incomeLastMonth: lastMonth.recurring + lastMonth.project,
     activeCount: clients.filter((c) => c.status === 'active').length,
     pastCount: clients.filter((c) => c.status === 'past').length,
     pipelineValue: pipelineValueUsd(data.deals, todayRate),
-    series: monthlySeries(data.payments, month, 12, rates),
+    openDeals: data.deals.filter((d) => OPEN_STAGES.includes(d.stage)).length,
+    series,
     clients,
     problems: [
       ...(data.issues ?? []),
